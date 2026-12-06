@@ -1,0 +1,16 @@
+New-Item -ItemType Directory -Force -Path "public"
+
+$content = @'
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+    <body>Verification: 173c24e25a714baa</body>
+</html>
+'@
+
+[System.IO.File]::WriteAllText(
+    "$PWD\public\yandex_173c24e25a714baa.html",
+    $content,
+    [System.Text.UTF8Encoding]::new($false)
+)
